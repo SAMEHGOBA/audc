@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.samgoba.audiocompressor'
+    compileSdk 34
+    defaultConfig { applicationId "com.samgoba.audiocompressor"; minSdk 24; targetSdk 34; versionCode 1; versionName "1.0" }
+    signingConfigs { release {
+        // Keystore and passwords stay outside the repo; values come from environment variables.
+        if (System.getenv('AUDC_KEYSTORE')) {
+            storeFile file(System.getenv('AUDC_KEYSTORE'))
+            storePassword System.getenv('AUDC_STORE_PASS')
+            keyAlias System.getenv('AUDC_KEY_ALIAS')
+            keyPassword System.getenv('AUDC_STORE_PASS')
+        }
+    } }
+    buildTypes { release { minifyEnabled false; shrinkResources false; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; signingConfig signingConfigs.release } }
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+}
